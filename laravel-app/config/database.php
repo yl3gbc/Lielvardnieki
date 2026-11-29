@@ -32,6 +32,12 @@ return [
 
     'connections' => [
 
+        'duckdb' => [
+            'driver' => 'duckdb',
+            'database' => env('DUCKDB_DATABASE', database_path('database.duckdb')),
+            'options' => [\PDO::DUCKDB_ATTR_CONFIG => ['access_mode' => 'read_only']],
+        ],
+
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),

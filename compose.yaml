@@ -4,9 +4,9 @@ services:
     pull_policy: never
     user: "1000:1000"
     working_dir: /site
-    volumes: ["./laravel-app:/site", "./laravel-framework:/framework:ro"]
+    volumes: ["./laravel-app:/site", "./laravel-framework:/framework:ro", "./laravel-duckdb-src:/laravel-duckdb-src:ro"]
     ports: ["127.0.0.1:8082:8082"]
-    environment: {APP_DEBUG: "false", DB_CONNECTION: pgsql, DB_HOST: database, DB_DATABASE: "${POSTGRES_DB}", DB_USERNAME: "${POSTGRES_USER}", DB_PASSWORD: "${POSTGRES_PASSWORD}", SESSION_DRIVER: file, CACHE_STORE: file}
+    environment: {APP_DEBUG: "false", DB_CONNECTION: pgsql, DB_HOST: database, DB_DATABASE: "${POSTGRES_DB}", DB_USERNAME: "${POSTGRES_USER}", DB_PASSWORD: "${POSTGRES_PASSWORD}", SESSION_DRIVER: file, CACHE_STORE: file, AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID:-}", AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY:-}", AWS_DEFAULT_REGION: "${AWS_DEFAULT_REGION:-eu-west-1}", AWS_BUCKET: "${AWS_BUCKET:-lielvardnieki-media}", AWS_ENDPOINT: "${AWS_ENDPOINT:-https://eu-west-1.euronodes.com}", AWS_USE_PATH_STYLE_ENDPOINT: "true"}
     command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8082"]
     depends_on: [database]
   database:

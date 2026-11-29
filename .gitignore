@@ -21,3 +21,6 @@ certbot/
 *.log
 .DS_Store
 *.swp
+lielvardnieki.sql
+lielvardnieki.sql.zip
+/scripts/

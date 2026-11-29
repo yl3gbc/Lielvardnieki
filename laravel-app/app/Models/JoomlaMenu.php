@@ -3,6 +3,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 class JoomlaMenu extends Model
 {
+    protected $connection = 'duckdb';
     protected $table = 'joomla_menus';
     protected $fillable = [
         'joomla_id', 'menutype', 'parent_id', 'level',

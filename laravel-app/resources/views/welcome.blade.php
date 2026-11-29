@@ -15,6 +15,7 @@ body{background:#fff7ec;color:#4a2422;font-family:Georgia,serif}
 .content::after{content:"✝";position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font:32px Georgia,serif;color:#b7883b}
 @media(max-width:700px){.layout{grid-template-columns:1fr}.content{min-height:50vh}}
 </style>
+<style id="dzeltens-vidus">.content{background:#fbf1dc url("{{ asset('images/dzeltens-fons.png') }}") center/contain no-repeat}.content::before,.content::after{content:none}@media(min-width:701px){html,body{height:100%;min-height:0;overflow:hidden}body{display:flex;flex-direction:column;height:100vh;height:100dvh}body>:not(.layout){flex:0 0 auto}.layout{flex:1 1 0%;min-height:0;grid-template-rows:minmax(0,1fr);overflow:hidden}.sidebar{min-height:0}.content{min-height:0;overflow:auto;overscroll-behavior:contain}}</style>
 </head>
 <body>
 @include('banner')

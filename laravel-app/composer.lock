@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0a31a6df9e9193a497677226aad3e44a",
+    "content-hash": "0524913d0015edb328d6807ebff81e2a",
     "packages": [
         {
             "name": "brick/math",
@@ -5995,6 +5995,92 @@
             "published-time": "2026-10-28T18:25:26+00:00"
         },
         {
+            "name": "thomas-0816/laravel-duckdb",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../laravel-duckdb-src",
+                "reference": "678143480dddbcdfaea90c2dc6bf90d90b4f179c"
+            },
+            "require": {
+                "ext-pdo_duckdb": "*",
+                "illuminate/collections": "^12 || ^13",
+                "illuminate/database": "^12 || ^13",
+                "illuminate/filesystem": "^12 || ^13",
+                "illuminate/support": "^12 || ^13",
+                "php": ">=8.2"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3",
+                "pestphp/pest": "^3.7 || ^4 || ^5",
+                "phpstan/phpstan": "^2.0",
+                "symfony/var-dumper": "^8 || ^7"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "DuckDb\\DuckDBServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "DuckDb\\": "src/"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "DuckDb\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "phpcsfixer": [
+                    "php-cs-fixer fix --dry-run --allow-risky=yes --diff"
+                ],
+                "phpcsfixer_fix": [
+                    "php-cs-fixer fix --allow-risky=yes --diff"
+                ],
+                "phpstan": [
+                    "phpstan analyse"
+                ],
+                "pest": [
+                    "pest --coverage"
+                ],
+                "test": [
+                    "@phpcsfixer",
+                    "@phpstan",
+                    "@pest"
+                ],
+                "test_fix": [
+                    "@phpcsfixer_fix",
+                    "@phpstan",
+                    "@pest"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Thomas Bley"
+                }
+            ],
+            "description": "Laravel Eloquent driver for DuckDB, powered by the PHP PDO Driver for DuckDB, modern analytics",
+            "keywords": [
+                "analytics",
+                "database",
+                "duckdb",
+                "eloquent",
+                "laravel",
+                "pdo"
+            ],
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
             "name": "tijsverkoyen/css-to-inline-styles",
             "version": "v2.4.0",
             "source": {
@@ -8573,7 +8659,8 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "laravel/framework": 20
+        "laravel/framework": 20,
+        "thomas-0816/laravel-duckdb": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
