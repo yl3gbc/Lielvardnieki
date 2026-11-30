@@ -24,3 +24,4 @@ certbot/
 lielvardnieki.sql
 lielvardnieki.sql.zip
 /scripts/
+/laravel-app/.env

@@ -12,7 +12,8 @@
         "php": "^8.3",
         "laravel/framework": "13.x-dev",
         "laravel/tinker": "^3.0",
-        "thomas-0816/laravel-duckdb": "dev-main"
+        "thomas-0816/laravel-duckdb": "dev-main",
+        "league/flysystem-aws-s3-v3": "^3.0"
     },
     "repositories": [
         {
