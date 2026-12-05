@@ -17,7 +17,7 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'sqlite'),
+    'default' => env('DB_CONNECTION', 'duckdb'),
 
     /*
     |--------------------------------------------------------------------------
@@ -35,7 +35,7 @@ return [
         'duckdb' => [
             'driver' => 'duckdb',
             'database' => env('DUCKDB_DATABASE', database_path('database.duckdb')),
-            'options' => [\PDO::DUCKDB_ATTR_CONFIG => ['access_mode' => 'read_only']],
+            'options' => [\PDO::DUCKDB_ATTR_CONFIG => ['access_mode' => 'read_write']],
         ],
 
         'sqlite' => [

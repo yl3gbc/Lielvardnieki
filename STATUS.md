@@ -1,0 +1,43 @@
+# STATUS: lielvardnieki.online
+
+Atjaunojam pēc katra darba posma. Pēdējoreiz: 2026-12-05.
+
+## Lēmumi
+- Steks: Laravel (PHP 8.5) + DuckDB. Attēls no Docker Hub: `yl3gbc/ylff-php-duckdb` (PHP 8.5.13, pdo_duckdb 2.0.1.2, DuckDB 2.1 dev). Python tikai rezerves variants, ja lielo katoļu kalendāru nevar ieviest PHP.
+- Saturs un sadaļas tikai pēc prāvesta apstiprinātiem norādījumiem; nekopējam no lielvardnieki.lv.
+- Vecais Laravel kods ir tikai atsauce. Serveris: komandas palaiž Arnis pats.
+- Faili: PDF uz S3 (Euronodes). Izvēlnes glabājas DuckDB.
+
+## Padarīts
+- Vecā Laravel 13 versija (`main`): reklāmkarogs, sānjosla, Joomla izvēļņu eksports, admin pieteikšanās (super_admin, priest), media_files/media_links.
+- `wip-serveris`: foto galerijas sākums, super-admin, DuckDB savienojums, S3 konfigurācija.
+- Sagatavota pāreja uz Docker Hub attēlu (PR): compose, composer.json no Packagist, DuckDB konfigurācija, `jsonb`/`lockForUpdate` labojumi. NAV vēl palaists un pārbaudīts.
+
+## Jādara (secībā)
+1. Pārbaudīt attēlu (`php -m`, `composer`) un ģenerēt `composer.lock` (`composer update`), ielikt repo.
+2. Pirmā palaišana uz Docker Hub attēla (README), pārbaudīt migrācijas un vietni.
+3. Izvēlnes DuckDB (PDF saites uz S3).
+4. Admin paneļi: prāvesta un super-admin (pēc apstiprinātajām skicēm, bordo/krēma).
+5. Raksti ar TinyMCE redaktoru.
+6. Kalendāra kartīte "Šodien" sānjoslā virs Madonnas attēla (Liturgical-Calendar API, pl/la, latviešu nosaukumus ieraksta prāvests).
+7. Foto galerija.
+8. Pēdējā vecā SQL izmetuma pārnese (tikai vajadzīgie dati).
+
+## Attēla pārbaude (2026-12-05)
+- PHP 8.5.13, Composer 2.11.3, lietotājs www-data (uid 33), OPcache pēc noklusējuma izslēgts (compose ieslēdz ar `PHP_OPCACHE_ENABLE=1`).
+- Ir: pdo_duckdb, pdo_sqlite, pdo_pgsql, pdo_mysql, mbstring, openssl, tokenizer, xml, dom, fileinfo, zip, curl, redis, pcntl.
+- NAV: intl, gd, exif, bcmath. Laravel 13, laravel-duckdb un esošais kods tos neprasa. Vajadzēs gd tikai, ja serverī taisīsim galerijas sīktēlus; tad jāpievieno attēlam.
+- Compose palaiž konteineru ar hosta lietotāja UID/GID (`.env` saknē), tāpēc `data/` un `laravel-app/storage` ir rakstāmi bez `chown`.
+
+## Ideju saraksts (vēlāk)
+- Pilna kalendāra lapa (tikai ja prāvests piekrīt).
+- Latvijas svētku un nosacījumu pievienošana kalendāram caur admin.
+- Kalendāra tulkojumu saraksts prāvesta panelī.
+- Galerijas sīktēli (vajadzēs `gd` paplašinājumu attēlā, vai ģenerēt tos augšupielādes brīdī citur).
+- Produkcijai: nginx + php-fpm attēls (`serversideup/php:8.5-fpm-nginx` bāze) `artisan serve` vietā.
+- DuckDB rezerves kopijas (`EXPORT DATABASE`) uz S3.
+- Trīs valodas: latviešu, poļu, latīņu.
+
+## Atvērti jautājumi
+- Vai attēlā ir composer un visi paplašinājumi?
+- Kalendāra kods/saite no Arņa.

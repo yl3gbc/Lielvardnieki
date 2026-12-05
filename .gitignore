@@ -25,3 +25,6 @@ lielvardnieki.sql
 lielvardnieki.sql.zip
 /scripts/
 /laravel-app/.env
+*.duckdb
+*.duckdb.wal
+/data/

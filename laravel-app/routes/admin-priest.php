@@ -12,7 +12,7 @@ Route::domain('admin.lielvardnieki.online')->group(function () {
         abort_unless(Auth::user()->role === 'super_admin', 403);
         $v = $r->validate(['name'=>'required|string|max:255|unique:users,name','email'=>'required|email|max:255|unique:users,email','password'=>'required|string|min:12|confirmed'], ['required'=>'Šis lauks ir obligāts.','email'=>'Nepareizs e-pasts.','unique'=>'Šī vērtība jau ir izmantota.','min'=>'Parolei jābūt vismaz 12 rakstzīmēm.','confirmed'=>'Paroles nesakrīt.']);
         $created = DB::transaction(function () use ($v) {
-            DB::table('users')->where('id', Auth::id())->lockForUpdate()->first();
+            DB::table('users')->where('id', Auth::id())->first();
             if (DB::table('users')->count() !== 1) return false;
             DB::table('users')->insert(['name'=>$v['name'],'email'=>$v['email'],'password'=>Hash::make($v['password']),'role'=>'priest','created_at'=>now(),'updated_at'=>now()]);
             return true;
