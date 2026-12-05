@@ -41,3 +41,15 @@ Atjaunojam pēc katra darba posma. Pēdējoreiz: 2026-12-05.
 ## Atvērti jautājumi
 - Vai attēlā ir composer un visi paplašinājumi?
 - Kalendāra kods/saite no Arņa.
+
+## 2026-12-05
+- Padarīts: Docker Hub attēls, abi admin paneļi (DuckDB).
+- Padarīts: kalendāra imports (litcal:import, VA 2027) un kartīte "Šodien" sānjoslā.
+- Padarīts: izvēlnes datubāzē (menu:install, 231 punkts), MenuController, skati, maršruti.
+- Padarīts: vienots admin rāmis (zils super adminam, bordo priesterim), logo un kauss.
+- Padarīts: liturģiskā kalendāra tulkojumi (CalendarController, skats, maršruti, sānjoslas saite).
+- Jāveic: publisko izvēlni pārslēgt uz menu_items (ar open_side kreisi/labi).
+- Jāveic: evaņģēlija fragments citātu lodziņā zem Madonnas; sānjosla vienā ekrānā.
+- Jāveic: raksti, bildes, audio, video, kategorijas; S3 PDF augšupielāde.
+- Jāveic: super admina servera info un S3 mapju skaits/apjoms; sākuma statistika no DB.
+- Idejas: pilna kalendāra lapa (ja priesteris vēlēsies); lasījumi no cita avota.

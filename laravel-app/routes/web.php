@@ -10,3 +10,6 @@ require __DIR__.'/admin-gallery.php';
 Route::get('/', function () {
     return view('welcome');
 });
+
+require __DIR__.'/admin-menu.php';
+require __DIR__.'/admin-calendar.php';
