@@ -23,10 +23,18 @@ Atjaunojam pēc katra darba posma. Pēdējoreiz: 2026-12-05.
 7. Foto galerija.
 8. Pēdējā vecā SQL izmetuma pārnese (tikai vajadzīgie dati).
 
+## Attēla pārbaude (2026-12-05)
+- PHP 8.5.13, Composer 2.11.3, lietotājs www-data (uid 33), OPcache pēc noklusējuma izslēgts (compose ieslēdz ar `PHP_OPCACHE_ENABLE=1`).
+- Ir: pdo_duckdb, pdo_sqlite, pdo_pgsql, pdo_mysql, mbstring, openssl, tokenizer, xml, dom, fileinfo, zip, curl, redis, pcntl.
+- NAV: intl, gd, exif, bcmath. Laravel 13, laravel-duckdb un esošais kods tos neprasa. Vajadzēs gd tikai, ja serverī taisīsim galerijas sīktēlus; tad jāpievieno attēlam.
+- Compose palaiž konteineru ar hosta lietotāja UID/GID (`.env` saknē), tāpēc `data/` un `laravel-app/storage` ir rakstāmi bez `chown`.
+
 ## Ideju saraksts (vēlāk)
 - Pilna kalendāra lapa (tikai ja prāvests piekrīt).
 - Latvijas svētku un nosacījumu pievienošana kalendāram caur admin.
 - Kalendāra tulkojumu saraksts prāvesta panelī.
+- Galerijas sīktēli (vajadzēs `gd` paplašinājumu attēlā, vai ģenerēt tos augšupielādes brīdī citur).
+- Produkcijai: nginx + php-fpm attēls (`serversideup/php:8.5-fpm-nginx` bāze) `artisan serve` vietā.
 - DuckDB rezerves kopijas (`EXPORT DATABASE`) uz S3.
 - Trīs valodas: latviešu, poļu, latīņu.
 

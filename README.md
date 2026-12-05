@@ -5,7 +5,7 @@ Lielvārdes Romas katoļu draudzes lapa (lielvardnieki.online). Laravel 13 + Duc
 ## Pirmā palaišana
 
 ```bash
-cp .env.example .env                       # UID/GID (pārbaudi: id -u, id -g)
+cp .env.example .env                       # UID/GID: ieraksti savu (id -u un id -g)
 cp laravel-app/.env.example laravel-app/.env
 mkdir -p data
 

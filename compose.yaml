@@ -16,6 +16,11 @@ services:
       SESSION_DRIVER: file
       CACHE_STORE: file
       QUEUE_CONNECTION: sync
+      # konteiners darbojas ar tava lietotāja UID, tāpēc HOME jānorāda uz rakstāmu vietu
+      HOME: /tmp
+      COMPOSER_HOME: /tmp/composer
+      # lielāks ātrums (serversideup attēls); artisan serve (CLI) to var arī neņemt vērā
+      PHP_OPCACHE_ENABLE: "1"
     ports:
       - "127.0.0.1:8082:8082"
     command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8082"]
