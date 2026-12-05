@@ -5,11 +5,11 @@ Atjaunojam pēc katra darba posma. Pēdējoreiz: 2026-12-05.
 ## Lēmumi
 - Steks: Laravel (PHP 8.5) + DuckDB. Attēls no Docker Hub: `yl3gbc/ylff-php-duckdb` (PHP 8.5.13, pdo_duckdb 2.0.1.2, DuckDB 2.1 dev). Python tikai rezerves variants, ja lielo katoļu kalendāru nevar ieviest PHP.
 - Saturs un sadaļas tikai pēc prāvesta apstiprinātiem norādījumiem; nekopējam no lielvardnieki.lv.
-- Vecais Laravel kods ir tikai atsauce. Serveris: komandas palaiž Arnis pats, piekļuves Claude nav.
+- Vecais Laravel kods ir tikai atsauce. Serveris: komandas palaiž Arnis pats.
 - Faili: PDF uz S3 (Euronodes). Izvēlnes glabājas DuckDB.
 
 ## Padarīts
-- Vecā GPT Laravel 13 versija (`main`): reklāmkarogs, sānjosla, Joomla izvēļņu eksports, admin pieteikšanās (super_admin, priest), media_files/media_links.
+- Vecā Laravel 13 versija (`main`): reklāmkarogs, sānjosla, Joomla izvēļņu eksports, admin pieteikšanās (super_admin, priest), media_files/media_links.
 - `wip-serveris`: foto galerijas sākums, super-admin, DuckDB savienojums, S3 konfigurācija.
 - Sagatavota pāreja uz Docker Hub attēlu (PR): compose, composer.json no Packagist, DuckDB konfigurācija, `jsonb`/`lockForUpdate` labojumi. NAV vēl palaists un pārbaudīts.
 
@@ -17,7 +17,7 @@ Atjaunojam pēc katra darba posma. Pēdējoreiz: 2026-12-05.
 1. Pārbaudīt attēlu (`php -m`, `composer`) un ģenerēt `composer.lock` (`composer update`), ielikt repo.
 2. Pirmā palaišana uz Docker Hub attēla (README), pārbaudīt migrācijas un vietni.
 3. Izvēlnes DuckDB (PDF saites uz S3).
-4. Admin paneļi: prāvesta un super-admin (pēc ChatGPT skicēm, bordo/krēma).
+4. Admin paneļi: prāvesta un super-admin (pēc apstiprinātajām skicēm, bordo/krēma).
 5. Raksti ar TinyMCE redaktoru.
 6. Kalendāra kartīte "Šodien" sānjoslā virs Madonnas attēla (Liturgical-Calendar API, pl/la, latviešu nosaukumus ieraksta prāvests).
 7. Foto galerija.
