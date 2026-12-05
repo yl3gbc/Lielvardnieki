@@ -1,7 +1,5 @@
 <?php
 
-$s3Env = \Dotenv\Dotenv::parse(file_get_contents(__DIR__.'/../.env'));
-
 return [
 
     /*
@@ -51,10 +49,10 @@ return [
 
         's3' => [
             'driver' => 's3',
-            'key' => $s3Env['AWS_ACCESS_KEY_ID'] ?? env('AWS_ACCESS_KEY_ID'),
-            'secret' => $s3Env['AWS_SECRET_ACCESS_KEY'] ?? env('AWS_SECRET_ACCESS_KEY'),
+            'key' => env('AWS_ACCESS_KEY_ID'),
+            'secret' => env('AWS_SECRET_ACCESS_KEY'),
             'region' => env('AWS_DEFAULT_REGION'),
-            'bucket' => $s3Env['AWS_BUCKET'] ?? env('AWS_BUCKET'),
+            'bucket' => env('AWS_BUCKET'),
             'url' => env('AWS_URL'),
             'endpoint' => env('AWS_ENDPOINT'),
             'use_path_style_endpoint' => env('AWS_USE_PATH_STYLE_ENDPOINT', false),

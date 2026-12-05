@@ -11,7 +11,7 @@ return new class extends Migration {
             $table->unsignedInteger('rgt')->nullable();
             $table->string('title'); $table->text('link')->nullable();
             $table->smallInteger('published'); $table->integer('access');
-            $table->jsonb('source_data'); $table->timestamps();
+            $table->json('source_data'); $table->timestamps();
         });
     }
     public function down(): void { Schema::dropIfExists('joomla_menus'); }

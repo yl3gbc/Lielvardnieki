@@ -10,30 +10,11 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
-        "laravel/framework": "13.x-dev",
+        "laravel/framework": "^13.0",
         "laravel/tinker": "^3.0",
-        "thomas-0816/laravel-duckdb": "dev-main",
+        "thomas-0816/laravel-duckdb": "^1.9",
         "league/flysystem-aws-s3-v3": "^3.0"
     },
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../laravel-duckdb-src",
-            "options": {
-                "symlink": false
-            }
-        },
-        {
-            "type": "path",
-            "url": "../framework",
-            "options": {
-                "symlink": true,
-                "versions": {
-                    "laravel/framework": "13.x-dev"
-                }
-            }
-        }
-    ],
     "require-dev": {
         "fakerphp/faker": "^1.23",
         "laravel/pail": "^1.2.5",
