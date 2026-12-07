@@ -53,3 +53,20 @@ Atjaunojam pēc katra darba posma. Pēdējoreiz: 2026-12-05.
 - Jāveic: raksti, bildes, audio, video, kategorijas; S3 PDF augšupielāde.
 - Jāveic: super admina servera info un S3 mapju skaits/apjoms; sākuma statistika no DB.
 - Idejas: pilna kalendāra lapa (ja priesteris vēlēsies); lasījumi no cita avota.
+
+## 2026-12-08 – S3 faili (PDF)
+Izdarīts:
+- Admin sadaļa /faili (abas lomas): mapju saraksts, jaunas mapes izveide, PDF augšupielāde (vairāki faili, līdz 50 MB, privāti S3).
+- S3 sakne ir mape PDF; mapju un failu nosaukumi bez garumzīmēm.
+- Tukšas mapes dzēšana ar apstiprinājumu; visas darbības ieraksta admin_activity.
+- Faili: FileController, routes/admin-files.php, skats admin/files.blade.php.
+Atlicis:
+- Sānjoslas saite uz S3 failiem abās panelēs.
+- Pārbaudīt PDF augšupielādi (lūgšanas, mape PDF/lugsanas).
+- Izvēlnes redaktorā izvēlēties augšupielādēto failu (s3_key).
+- Publiskais ceļš /izvelnes-fails/{id} (pagaidu saite uz S3).
+- Publiskā izvēlne no menu_items ar saitēm un open_side.
+- Komanda menu:link-s3: PDF saskaņošana ar veco izvēlnes ceļiem.
+Idejas:
+- Failu pārsaukšana un pārvietošana, failu dzēšana ar apstiprinājumu.
+- Meklēšana failos, PDF pirmskats.

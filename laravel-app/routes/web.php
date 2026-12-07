@@ -13,3 +13,4 @@ Route::get('/', function () {
 
 require __DIR__.'/admin-menu.php';
 require __DIR__.'/admin-calendar.php';
+require __DIR__.'/admin-files.php';
