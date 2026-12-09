@@ -70,3 +70,16 @@ Atlicis:
 Idejas:
 - Failu pārsaukšana un pārvietošana, failu dzēšana ar apstiprinājumu.
 - Meklēšana failos, PDF pirmskats.
+
+## 2026-12-09
+Padarīts:
+- PDF failu izvēle izvēlnē no S3, saites atveras jaunā logā (arī ārējie dokumenti un saites).
+- Izvēlnes punkti ar rakstu (Rožukronis, Rūgtās asaras) rāda raksta tekstu: /lapa/{id}.
+- Admin sadaļa Raksti (/raksti): saraksts, meklēšana, kategorijas filtrs, rediģēšana, datuma "pacelt augšā", sākumlapas karodziņš un secība.
+- Laravel atjaunināts līdz jaunākajam komitam (skripts scripts/update_laravel.py), darbs saglabāts GitHub.
+Jāizdara:
+- Skripts scripts/update_laravel.py jāizpilda katru dienu.
+- Admin sānjoslā saite uz Rakstiem; saite "Rediģēt rakstu" izvēlnes redaktorā.
+- Kategoriju (23) rediģēšana.
+- Sākumlapa lasa rakstus pēc sort_at un secības.
+- Pārējās lūgšanu PDF piesaistīt izvēlnes punktiem.
