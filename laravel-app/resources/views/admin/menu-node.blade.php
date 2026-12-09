@@ -5,7 +5,7 @@
 <input name="title" value="{{ $it->title }}" size="26">
 <select name="kind">@foreach ($kinds as $k)<option value="{{ $k }}" @selected($it->kind === $k)>{{ $k }}</option>@endforeach</select>
 <input name="url" value="{{ $it->url }}" placeholder="saite" size="18">
-<input name="s3_key" value="{{ $it->s3_key }}" placeholder="S3 fails" size="14">
+<input list="s3files" name="s3_key" value="{{ $it->s3_key }}" placeholder="S3 fails" size="14">
 <select name="open_side">@foreach (['auto' => 'auto', 'left' => 'pa kreisi', 'right' => 'pa labi'] as $v => $l)<option value="{{ $v }}" @selected($it->open_side === $v)>{{ $l }}</option>@endforeach</select>
 <label><input type="checkbox" name="is_visible" value="1" @checked($it->is_visible)> redzams</label>
 <button>Saglabāt</button>
@@ -18,7 +18,7 @@
 @csrf<input type="hidden" name="parent_id" value="{{ $it->id }}"><input type="hidden" name="open_side" value="auto"><input type="hidden" name="is_visible" value="1">
 <input name="title" placeholder="Nosaukums" required>
 <select name="kind">@foreach ($kinds as $k)<option>{{ $k }}</option>@endforeach</select>
-<input name="url" placeholder="saite"><input name="s3_key" placeholder="S3 fails"><button>Pievienot</button>
+<input name="url" placeholder="saite"><input list="s3files" name="s3_key" placeholder="S3 fails"><button>Pievienot</button>
 </form></details>
 </div>
 @endforeach

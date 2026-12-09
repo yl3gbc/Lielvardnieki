@@ -11,6 +11,7 @@
 <input type="hidden" name="open_side" value="auto"><input type="hidden" name="is_visible" value="1">
 <input name="title" placeholder="Nosaukums" required>
 <select name="kind">@foreach ($kinds as $k)<option>{{ $k }}</option>@endforeach</select>
-<input name="url" placeholder="saite"><input name="s3_key" placeholder="S3 fails"><button>Pievienot</button>
+<input name="url" placeholder="saite"><input list="s3files" name="s3_key" placeholder="S3 fails"><button>Pievienot</button>
 </form>
+<datalist id="s3files">@foreach ($s3files as $f)<option value="{{ $f }}">@endforeach</datalist>
 @endsection

@@ -54,7 +54,15 @@ class MenuController extends Controller
         }
         $menu = Menu::where('menu_key', $key)->firstOrFail();
         $children = MenuItem::where('menu', $key)->orderBy('sort_order')->orderBy('id')->get()->groupBy(fn ($i) => (int) $i->parent_id);
-        return view('admin.menu', ['menu' => $menu, 'children' => $children, 'kinds' => self::KINDS]);
+        $s3files = [];
+        try {
+            foreach (\Illuminate\Support\Facades\Storage::disk('s3')->getDriver()->listContents('PDF', true) as $f) {
+                if ($f->isFile()) { $s3files[] = $f->path(); }
+            }
+        } catch (\Throwable $e) {
+        }
+        sort($s3files, SORT_NATURAL | SORT_FLAG_CASE);
+        return view('admin.menu', ['menu' => $menu, 'children' => $children, 'kinds' => self::KINDS, 's3files' => $s3files]);
     }
     public function storeItem(Request $request, string $key)
     {
