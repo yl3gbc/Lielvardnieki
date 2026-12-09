@@ -13,8 +13,3 @@
 </form>
 <form class="box" method="post" action="{{ route('admin.articles.lift', $a->article_key) }}">@csrf<button>⬆ Pacelt augšā (datums = tagad)</button></form>
 @endsection
-<p><label><input type="checkbox" name="published" value="1" @checked(old('published', $a->published))>Publicēts</label> <label><input type="checkbox" name="on_homepage" value="1" @checked(old('on_homepage', $a->on_homepage))>Rādīt sākumlapā</label> <strong>Secība</strong> <input name="homepage_position" value="{{ old('homepage_position', $a->homepage_position) }}" size="4"></p>
-<button>Saglabāt</button>
-</form>
-<form class="box" method="post" action="{{ route('admin.articles.lift', $a->article_key) }}">@csrf<button>⬆ Pacelt augšā (datums = tagad)</button></form>
-@endsection
