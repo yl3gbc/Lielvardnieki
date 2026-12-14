@@ -1,2 +1,2 @@
-laravel-framework a88bd96f84806f635c9838da4237c4e5550d6d53
-laravel-app 48579de37337d8a176dcea23f6277b7fa791626c
+laravel-framework c3c65df6f1f0870faa368c1c720053e6827a4ec2
+laravel-app 66930e71d36eb18c865ec11f99885d379d2fe1ba
