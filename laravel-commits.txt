@@ -1,2 +1,2 @@
 laravel-framework 49be9fa4207424902560070094aad8e81493caef
-laravel-app b52d2cba4ea256e708621c657cee30c5888a64dc
+laravel-app 2c594e8fe2e78013f85f7a88b0839b890b64f04d
