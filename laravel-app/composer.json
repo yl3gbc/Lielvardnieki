@@ -10,7 +10,7 @@
     "license": "MIT",
     "require": {
         "php": "^8.3",
-        "laravel/framework": "^13.0",
+        "laravel/framework": "13.x-dev",
         "laravel/tinker": "^3.0",
         "thomas-0816/laravel-duckdb": "^1.9",
         "league/flysystem-aws-s3-v3": "^3.0"
@@ -86,6 +86,6 @@
             "php-http/discovery": true
         }
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true
 }
