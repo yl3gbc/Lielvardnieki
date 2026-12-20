@@ -28,3 +28,4 @@ lielvardnieki.sql.zip
 *.duckdb
 *.duckdb.wal
 /data/
+/liturgical-calendar-api/

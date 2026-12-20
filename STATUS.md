@@ -83,3 +83,23 @@ Jāizdara:
 - Kategoriju (23) rediģēšana.
 - Sākumlapa lasa rakstus pēc sort_at un secības.
 - Pārējās lūgšanu PDF piesaistīt izvēlnes punktiem.
+
+## 2026-12-20 - Kategorijas un raksti
+Padarīts:
+- Kategorijas (/kategorijas): saraksts, izveide, nosaukuma, virskategorijas, apraksta, secības un publicēšanas labošana; dzēšana tikai tukšām (bez rakstiem un apakškategorijām), ar apstiprinājumu.
+- Raksti: jauns raksts (/raksti/jauns), kategorijas izvēle, ievada un turpinājuma teksts, sākumlapas karodziņš; saraksts ar filtru "tikai sākumlapā" (Izceltais raksts).
+- Sānjosla un sākumlapas kartītes (priesteris un super admin) ved uz Rakstiem, Jauno rakstu, Izceltajiem, Kategorijām un S3 failiem.
+- Izvēlnes redaktorā punktam ar veidu page parādās saite "Rediģēt rakstu".
+Jāizdara:
+- Rakstu dzēšana un publiskās kategoriju lapas.
+- TinyMCE redaktors rakstu tekstam.
+Idejas:
+- Rakstu attēli no S3; rakstu versiju vēsture.
+
+## 2026-12-21 – Liturģiskais kalendārs no oficiālā koda
+- Avots: oficiālais Liturgical-Calendar/LiturgicalCalendarAPI (zars development, komits f05dccaaf4). Pilns klons `liturgical-calendar-api` projekta saknē, repozitorijā nav (.gitignore), `composer install --no-dev` izpildīts klonā.
+- Serviss: compose.yaml servisa `php` komandā fonā darbojas `php -S 127.0.0.1:8001 -t /litcal-api/public` (API_BASE_PATH=/, PHP_CLI_SERVER_WORKERS=6, variables_order=EGPCS); klons iemontēts kā `/litcal-api`.
+- Imports: `php artisan litcal:import {gads}` ņem datus no vietējā servisa (latīņu, CIVIL, JAN6/THURSDAY/THURSDAY) un raksta tabulās `litcal_events` un `litcal_readings`.
+- Lasījumi: tikai latīņu atsauces, pilnu tekstu oficiālajos datos nav. Admin `/kalendars` rāda atsauces, priesteris ieraksta latviešu tekstu (`readings_lv`).
+- Sākumlapa: zem Madonnas bloks `readings-box` rāda šodienas lasījumus (latviešu tekstu, ja ievadīts, citādi atsauces), ar ritināšanu. Kartīte "Šodien" lasījumus nerāda.
+- Atlicis: nakts imports (Laravel plānotājs + `schedule:work` compose komandā), klona atjaunināšana ar update_laravel.py, Facebook tiešraide, Epifānijas/Debesbraukšanas/Corpus Christi iestatījumu saskaņošana ar priesteri.

@@ -16,3 +16,5 @@ require __DIR__.'/admin-calendar.php';
 require __DIR__.'/admin-files.php';
 require __DIR__.'/public-menu.php';
 require __DIR__.'/admin-articles.php';
+
+require __DIR__.'/admin-categories.php';

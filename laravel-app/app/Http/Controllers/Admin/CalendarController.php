@@ -21,7 +21,7 @@ class CalendarController extends Controller
         }
         $q = trim((string) $request->query('q', ''));
         $like = '%'.$q.'%';
-        $sql = 'SELECT e.event_key, min(e.event_date) AS d, any_value(e.name_la) AS name_la, t.name_pl, t.name_lv, t.readings_lv FROM litcal_events e LEFT JOIN litcal_translations t ON t.event_key = e.event_key';
+        $sql = 'SELECT e.event_key, min(e.event_date) AS d, any_value(e.name_la) AS name_la, t.name_pl, t.name_lv, t.readings_lv, any_value(r.readings) AS rd_la FROM litcal_events e LEFT JOIN litcal_translations t ON t.event_key = e.event_key LEFT JOIN litcal_readings r ON r.event_key = e.event_key AND r.event_date = e.event_date';
         $sql .= ' WHERE e.name_la ILIKE ? OR coalesce(t.name_lv, \'\') ILIKE ? GROUP BY e.event_key, t.name_pl, t.name_lv, t.readings_lv ORDER BY d LIMIT 150';
         return view('admin.calendar', ['rows' => DB::connection('duckdb')->select($sql, [$like, $like]), 'q' => $q]);
     }

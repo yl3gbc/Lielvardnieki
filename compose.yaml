@@ -2,11 +2,12 @@
 # Pirmā palaišana skat. README.md.
 services:
   php:
-    image: yl3gbc/ylff-php-duckdb:php8.5.13-duckdb2.1-dev-68f07121de
+    image: yl3gbc/php-duckdb:php8.5.14-duckdb2.1-dev99489
     user: "${UID:-1000}:${GID:-1000}"
     working_dir: /site
     volumes:
       - ./laravel-app:/site
+      - ./liturgical-calendar-api:/litcal-api
       - lielvardnieki_duckdb_data:/data
     env_file:
       - ./laravel-app/.env
@@ -23,7 +24,7 @@ services:
       PHP_OPCACHE_ENABLE: "1"
     ports:
       - "127.0.0.1:8082:8082"
-    command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8082"]
+    command: ["sh", "-c", "API_BASE_PATH=/ PHP_CLI_SERVER_WORKERS=6 php -d variables_order=EGPCS -S 127.0.0.1:8001 -t /litcal-api/public > /dev/null 2>&1 & exec php artisan serve --host=0.0.0.0 --port=8082"]
     restart: unless-stopped
 
 volumes:

@@ -8,7 +8,7 @@
 <input list="s3files" name="s3_key" value="{{ $it->s3_key }}" placeholder="S3 fails" size="14">
 <select name="open_side">@foreach (['auto' => 'auto', 'left' => 'pa kreisi', 'right' => 'pa labi'] as $v => $l)<option value="{{ $v }}" @selected($it->open_side === $v)>{{ $l }}</option>@endforeach</select>
 <label><input type="checkbox" name="is_visible" value="1" @checked($it->is_visible)> redzams</label>
-<button>Saglabāt</button>
+<button>Saglabāt</button>@if ($it->kind === 'page' && $it->url) <a href="{{ route('admin.articles.edit', $it->url) }}">Rediģēt rakstu</a>@endif
 </form>
 <form method="post" action="{{ route('admin.menus.items.move', [$menu->menu_key, $it->id]) }}" style="margin:3px 0">
 @csrf<button name="dir" value="up">↑</button> <button name="dir" value="down">↓</button></form>
