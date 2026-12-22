@@ -29,3 +29,7 @@ lielvardnieki.sql.zip
 *.duckdb.wal
 /data/
 /liturgical-calendar-api/
+
+!laravel-app/public/vendor/
+/laravel-framework/
+*.sql

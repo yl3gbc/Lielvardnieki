@@ -18,3 +18,7 @@ require __DIR__.'/public-menu.php';
 require __DIR__.'/admin-articles.php';
 
 require __DIR__.'/admin-categories.php';
+
+require __DIR__.'/admin-media.php';
+
+require __DIR__.'/admin-pdf.php';

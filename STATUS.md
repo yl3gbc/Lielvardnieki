@@ -103,3 +103,27 @@ Idejas:
 - Lasījumi: tikai latīņu atsauces, pilnu tekstu oficiālajos datos nav. Admin `/kalendars` rāda atsauces, priesteris ieraksta latviešu tekstu (`readings_lv`).
 - Sākumlapa: zem Madonnas bloks `readings-box` rāda šodienas lasījumus (latviešu tekstu, ja ievadīts, citādi atsauces), ar ritināšanu. Kartīte "Šodien" lasījumus nerāda.
 - Atlicis: nakts imports (Laravel plānotājs + `schedule:work` compose komandā), klona atjaunināšana ar update_laravel.py, Facebook tiešraide, Epifānijas/Debesbraukšanas/Corpus Christi iestatījumu saskaņošana ar priesteri.
+
+## 2026-12-22 - Attēli un video rakstos
+Padarīts:
+- Redaktora rīkjosla: treknraksts, slīpraksts, pasvītrojums, attēls, video.
+- Attēlu un video augšupielāde no datora uz S3 (mape MEDIA/bildes un MEDIA/video) vai esoša faila izvēle no S3 (MediaController, public/js/admin-editor.js).
+- Publiskā saite /media/... pārvirza uz pagaidu S3 saiti; attēli un video rakstā nepārsniedz lapas platumu.
+Jāizdara:
+- PHP augšupielādes limita pārbaude lieliem video.
+- Mediju bibliotēkas lapa (dzēšana, pārsaukšana).
+
+## 2026-12-22 - Redaktora papildinājumi
+Padarīts:
+- Saites logā PDF izvēle no S3 vai augšupielāde no datora (PDF/Raksti), publiskā saite /pdf/...
+- Poga Citāts (draudzes krāsās), teksta un fona krāsa, izvēršamie bloki, melnraksta automātiska saglabāšana (pārlūkā), priekšskatījums.
+- Rakstu stili vienā failā public/css/raksts.css (redaktors un publiskā lapa).
+Jāizdara:
+- Mediju un PDF bibliotēkas lapa (dzēšana, pārsaukšana).
+
+## 2026-12-22 - Foto izmēri un fonti
+Padarīts:
+- Foto pogas Mazs/Vidējs/Liels un Pa kreisi/Pa labi/Atsevišķi.
+- Fonta un burtu izmēra izvēle; 15 brīvie fonti vietnē (public/fonts, public/css/fonti.css).
+Jāizdara:
+- Pievienot priestera lietotos fontus, kad būs zināmi to nosaukumi.

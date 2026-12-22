@@ -1,0 +1,13 @@
+@import url('/css/fonti.css');
+.raksts img, .raksts video, .mce-content-body img, .mce-content-body video { max-width: 100%; height: auto; }
+.raksts iframe, .mce-content-body iframe { max-width: 100%; }
+blockquote.citats { margin: 16px 0; padding: 12px 18px; border-left: 5px solid #7a0f26; background: #f6ebe6; color: #4a1018; font-style: italic; border-radius: 0 8px 8px 0; }
+.raksts details, .mce-content-body details { border: 1px solid #d9c7a3; border-radius: 8px; margin: 12px 0; padding: 8px 14px; background: #fffaf0; }
+.raksts summary, .mce-content-body summary { cursor: pointer; font-weight: bold; color: #7a0f26; }
+body.mce-content-body blockquote.citats { border-left: 5px solid #7a0f26; }
+img.foto-mazs { width: 25%; height: auto; }
+img.foto-videjs { width: 50%; height: auto; }
+img.foto-liels { width: 100%; height: auto; }
+img.foto-kreisi { float: left; margin: 4px 16px 10px 0; }
+img.foto-labi { float: right; margin: 4px 0 10px 16px; }
+.raksts::after, .mce-content-body::after { content: ''; display: block; clear: both; }

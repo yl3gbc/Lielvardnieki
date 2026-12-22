@@ -17,7 +17,7 @@ body{background:#fff7ec;color:#4a2422;font-family:Georgia,serif}
 </style>
 <style id="dzeltens-vidus">.content{background:#fbf1dc url("{{ asset('images/dzeltens-fons.png') }}") center/contain no-repeat}.content::before,.content::after{content:none}@media(min-width:701px){html,body{height:100%;min-height:0;overflow:hidden}body{display:flex;flex-direction:column;height:100vh;height:100dvh}body>:not(.layout){flex:0 0 auto}.layout{flex:1 1 0%;min-height:0;grid-template-rows:minmax(0,1fr);overflow:hidden}.sidebar{min-height:0}.content{min-height:0;overflow:auto;overscroll-behavior:contain}}</style>
 <style>.content.gallery-content{background:#fbf1dc url("{{ asset('images/foto-galerijas/fons.png') }}") center/cover no-repeat}</style>
-<style>.raksts{position:relative;max-width:920px;margin:0 auto;padding:14px 22px;background:#fffaf0d9;line-height:1.5}</style>
+<link rel="stylesheet" href="/css/raksts.css"><style>.raksts{position:relative;max-width:920px;margin:0 auto;padding:14px 22px;background:#fffaf0d9;line-height:1.5}.raksts img,.raksts video{max-width:100%;height:auto}</style>
 </head>
 <body>
 @include('banner')
