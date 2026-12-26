@@ -144,3 +144,9 @@ Padarīts:
 - Stili failā public/css/admin-raksti.css.
 Idejas:
 - Vairāku rakstu atlase un masveida darbības.
+
+## 2026-12-26 – Atjauninājumi
+- Laravel 13.x uz 140cabc (GitHub fc9e0be9).
+- Kategoriju un Rakstu skati saglabāti (komits 2387f4d7).
+- Liturģiskais kalendārs: oficiālais kods f05dccaaf4 -> b37c9a9c, pārkompilēts, ielasīts 2026. (553) un 2027. (559) gads.
+- Atlicis: kalendāra automātiskais imports, Facebook tiešraide.
