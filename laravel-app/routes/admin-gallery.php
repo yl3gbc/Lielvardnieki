@@ -1,25 +1,23 @@
 <?php
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\{Auth, DB, Route, Storage};
-use Illuminate\Support\Str;
-Route::domain('admin.lielvardnieki.online')->group(function () {
-    Route::get('/foto-galerijas', function () {
-        if (!Auth::check()) return redirect()->route('admin.login');
-        abort_unless(in_array(Auth::user()->role, ['super_admin','priest'], true), 403);
-        $galleries = DB::connection('duckdb')->table('photo_galleries')->orderByDesc('id')->get();
-        return view('admin.galleries', compact('galleries'));
-    })->name('admin.galleries.index');
-    Route::post('/foto-galerijas', function (Request $r) {
-        if (!Auth::check()) return redirect()->route('admin.login');
-        abort_unless(in_array(Auth::user()->role, ['super_admin','priest'], true), 403);
-        $v = $r->validate(['title'=>'required|string|max:120','photos'=>'required|array|min:1|max:12','photos.*'=>'required|image|mimes:jpg,jpeg,png,webp,gif|max:10240']);
-        $db = DB::connection('duckdb'); $now = now();
-        $id = $db->table('photo_galleries')->insertGetId(['title'=>$v['title'],'slug'=>Str::slug($v['title']).'-'.Str::lower(Str::random(8)),'is_published'=>false,'created_by'=>Auth::id(),'created_at'=>$now,'updated_at'=>$now]);
-        foreach ($r->file('photos') as $i => $photo) {
-            $key = Storage::disk('s3')->putFile('galerijas/'.$id, $photo, 'private');
-            if (!$key) throw new RuntimeException('S3 augšupielāde neizdevās.');
-            $db->table('photo_gallery_items')->insert(['gallery_id'=>$id,'s3_key'=>$key,'sort_order'=>$i,'is_cover'=>$i===0,'created_at'=>$now,'updated_at'=>$now]);
-        }
-        return redirect()->route('admin.galleries.index')->with('status','Galerija saglabāta kā melnraksts.');
-    })->middleware('throttle:5,1')->name('admin.galleries.store');
+use App\Http\Controllers\Admin\GalleryController;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
+$guard = function ($request, $next) {
+    if (! Auth::check()) {
+        return redirect()->route('admin.login');
+    }
+    abort_unless(in_array(Auth::user()->role, ['super_admin', 'priest'], true), 403);
+    return $next($request);
+};
+Route::group(['domain' => 'admin.lielvardnieki.online', 'middleware' => [$guard], 'prefix' => 'foto-galerijas', 'as' => 'admin.galleries.'], function () {
+    Route::get('/', [GalleryController::class, 'index'])->name('index');
+    Route::post('/', [GalleryController::class, 'store'])->name('store');
+    Route::get('/foto/{pid}/{size}', [GalleryController::class, 'image'])->whereNumber('pid')->name('image');
+    Route::get('/{id}', [GalleryController::class, 'edit'])->whereNumber('id')->name('edit');
+    Route::post('/{id}', [GalleryController::class, 'update'])->whereNumber('id')->name('update');
+    Route::post('/{id}/augsupielade', [GalleryController::class, 'upload'])->whereNumber('id')->name('upload');
+    Route::post('/{id}/seciba', [GalleryController::class, 'reorder'])->whereNumber('id')->name('reorder');
+    Route::post('/{id}/foto/{pid}', [GalleryController::class, 'photoUpdate'])->whereNumber(['id', 'pid'])->name('photo');
+    Route::post('/{id}/foto/{pid}/dzest', [GalleryController::class, 'photoDelete'])->whereNumber(['id', 'pid'])->name('photo.delete');
+    Route::post('/{id}/dzest', [GalleryController::class, 'destroy'])->whereNumber('id')->name('destroy');
 });

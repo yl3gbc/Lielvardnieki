@@ -150,3 +150,4 @@ Idejas:
 - Kategoriju un Rakstu skati saglabāti (komits 2387f4d7).
 - Liturģiskais kalendārs: oficiālais kods f05dccaaf4 -> b37c9a9c, pārkompilēts, ielasīts 2026. (553) un 2027. (559) gads.
 - Atlicis: kalendāra automātiskais imports, Facebook tiešraide.
+- Foto galerijas admin daļa (augšupielāde, sīktēli), super admin sistēmas lapas un pēdējās darbības. Atlicis: publiskā galerija.

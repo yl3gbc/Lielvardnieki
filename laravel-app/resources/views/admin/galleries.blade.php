@@ -1,20 +1,16 @@
-<!doctype html>
-<html lang="lv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fotogalerijas — Administrācija</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5fa;color:#233854;font:15px Arial,sans-serif}
-header{background:#173f70;color:white;padding:22px}main{max-width:950px;margin:auto;padding:25px}
-section{background:white;border:1px solid #d5dfea;border-radius:12px;padding:24px;margin:18px 0}
-label{display:block;font-weight:bold;margin:16px 0 7px}input{display:block;width:100%;padding:12px}
-button{background:#19558c;color:white;border:0;border-radius:7px;padding:13px 22px;margin-top:16px;cursor:pointer}
-a{color:#19558c}.gallery{padding:14px;border-bottom:1px solid #e1e6ee}.note{color:#66758a}
-</style></head><body><header><h2>Draudzes fotogaleriju pārvaldība</h2></header>
-<main><p><a href="{{ route('admin.panel') }}">Atpakaļ uz administrāciju</a></p>
-<section><h2>Izveidot fotogaleriju</h2>@if(session('status'))<p>{{ session('status') }}</p>@endif
-@if($errors->any())@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach@endif
-<form method="POST" action="{{ route('admin.galleries.store') }}" enctype="multipart/form-data">@csrf
-<label for="title">Galerijas nosaukums</label><input id="title" name="title" value="{{ old('title') }}" maxlength="120" required>
-<label for="photos">Fotogrāfijas</label><input id="photos" name="photos[]" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple required>
-<p class="note">Līdz 12 fotogrāfijām vienlaikus, katra līdz 10 MiB. Oriģināli glabāsies S3.</p><button type="submit">Izveidot galeriju</button></form></section>
-<section><h2>Izveidotās galerijas</h2>@forelse($galleries as $gallery)<div class="gallery"><strong>{{ $gallery->title }}</strong><p class="note">Melnraksts · ID {{ $gallery->id }}</p></div>@empty<p>Galeriju vēl nav.</p>@endforelse</section>
-</main></body></html>
+@extends('admin.layout')
+@section('title', 'Foto galerijas')
+@section('content')
+<h2>Foto galerijas</h2>
+<details class="box" @if ($errors->any()) open @endif><summary><b>＋ Jauns albums</b></summary>
+<form method="POST" action="{{ route('admin.galleries.store') }}">@csrf
+<p><input name="title" placeholder="Nosaukums" size="40" maxlength="120" value="{{ old('title') }}" required> <input type="date" name="event_date" value="{{ old('event_date', now()->toDateString()) }}"></p>
+<p><textarea name="description" rows="3" cols="60" placeholder="Īss apraksts (nav obligāts)">{{ old('description') }}</textarea></p>
+<button type="submit">Izveidot albumu</button></form></details>
+@forelse ($galleries as $g)
+<div class="box" style="display:flex;gap:14px;align-items:center">
+<div style="width:110px;height:80px;border-radius:8px;background:#e8dfd2 @if ($g->cover_id) url('{{ route('admin.galleries.image', [$g->cover_id, 't']) }}') center/cover @endif;flex:none"></div>
+<div style="flex:1"><b>{{ $g->title }}</b><br><small>{{ substr((string) $g->event_date, 0, 10) }} · {{ $g->n }} foto · {{ $g->is_published ? 'publicēts' : 'melnraksts' }}</small></div>
+<a href="{{ route('admin.galleries.edit', $g->id) }}">Rediģēt</a></div>
+@empty<div class="box">Albumu vēl nav.</div>@endforelse
+@endsection
