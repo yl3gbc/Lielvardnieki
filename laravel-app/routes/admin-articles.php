@@ -8,4 +8,5 @@ Route::domain('admin.lielvardnieki.online')->prefix('raksti')->name('admin.artic
     Route::get('/{key}', [ArticleController::class, 'edit'])->where('key', '[A-Za-z0-9:_.-]+')->name('edit');
     Route::post('/{key}', [ArticleController::class, 'update'])->where('key', '[A-Za-z0-9:_.-]+')->name('update');
     Route::post('/{key}/pacelt', [ArticleController::class, 'lift'])->where('key', '[A-Za-z0-9:_.-]+')->name('lift');
+    Route::post('/{key}/mainit', [ArticleController::class, 'flip'])->where('key', '[A-Za-z0-9:_.-]+')->name('flip');
 });

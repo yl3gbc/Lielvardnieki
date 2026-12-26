@@ -5,7 +5,7 @@
 <p><a href="{{ route('admin.articles.index') }}">← Visi raksti</a></p>
 <form class="box" method="post" action="{{ $a ? route('admin.articles.update', $a->article_key) : route('admin.articles.store') }}">@csrf
 <p><strong>Nosaukums</strong><br><input name="title" value="{{ old('title', trim((string) $a?->title)) }}" size="70" required></p>
-<p><strong>Kategorija</strong> <select name="category_key"><option value="">(bez kategorijas)</option>@foreach ($cats as $c)<option value="{{ $c->category_key }}" @selected(old('category_key', $a?->category_key) === $c->category_key)>{{ trim($c->title) }}</option>@endforeach</select></p>
+<p><strong>Kategorija</strong> <select name="category_key"><option value="">(bez kategorijas)</option>@foreach ($cats as $c)<option value="{{ $c->category_key }}" @selected(old('category_key', $a?->category_key ?? request('kat')) === $c->category_key)>{{ trim($c->title) }}</option>@endforeach</select></p>
 <p><strong>Ievads / teksts (HTML)</strong><br><textarea name="intro_html" rows="14" cols="100" class="wys">{{ old('intro_html', $a?->intro_html) }}</textarea></p>
 <p><strong>Turpinājums (HTML, nav obligāts)</strong><br><textarea name="body_html" rows="10" cols="100" class="wys">{{ old('body_html', $a?->body_html) }}</textarea></p>
 <p><strong>Datums (kārtošanai)</strong> <input type="datetime-local" name="sort_at" value="{{ old('sort_at', $a?->sort_at ? \Illuminate\Support\Carbon::parse($a->sort_at)->format('Y-m-d\TH:i') : '') }}"></p>

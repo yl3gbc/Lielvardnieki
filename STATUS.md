@@ -127,3 +127,20 @@ Padarīts:
 - Fonta un burtu izmēra izvēle; 15 brīvie fonti vietnē (public/fonts, public/css/fonti.css).
 Jāizdara:
 - Pievienot priestera lietotos fontus, kad būs zināmi to nosaukumi.
+
+## 2026-12-22 - Kategoriju jaunais skats
+Padarīts:
+- Kategorijas kā sakļaujams koks: skaits rakstiem, meklēšana, Izvērst visu un Sakļaut visu.
+- Rediģēšana vienā klikšķī (nosaukums, virskategorija, secība, publicēta, apraksts), tukšu kategoriju dzēšana ar apstiprinājumu.
+- Kopīgie saraksta stili failā public/css/admin-saraksti.css.
+Nākamais:
+- Rakstu saraksta jaunais skats (grupas pa kategorijām, tabula ar filtriem).
+
+## 2026-12-22 - Rakstu jaunais skats
+Padarīts:
+- Raksti pēc noklusējuma sakļautās grupās pa kategorijām ar skaitiem; grupā Pamatraksti ir raksti no vecās vietnes bez kategorijas.
+- Meklēšana, kategorijas un statusa filtrs pārslēdz uz tabulu ar kārtošanu un 50 rakstu lappusēm.
+- Ātrās darbības rindā: statusa maiņa, sākumlapa jā/nē, rediģēt, pacelt augšā; grupā + rada rakstu izvēlētajā kategorijā.
+- Stili failā public/css/admin-raksti.css.
+Idejas:
+- Vairāku rakstu atlase un masveida darbības.

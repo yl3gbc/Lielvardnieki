@@ -30,7 +30,32 @@ class CategoryController extends Controller
             return $r;
         }
         $rows = DB::connection('duckdb')->select('select c.*, (select count(*) from articles a where a.category_key = c.category_key) as n, (select count(*) from categories k where k.parent_key = c.category_key) as kids from categories c order by c.sort_order, c.title');
-        return view('admin.categories', ['rows' => $rows]);
+        return view('admin.categories', ['rows' => $rows, 'tree' => $this->tree($rows)]);
+    }
+    private function tree(array $rows): array
+    {
+        $by = [];
+        foreach ($rows as $c) {
+            $by[(string) $c->parent_key][] = $c;
+        }
+        $out = [];
+        $walk = function ($parent, $depth) use (&$walk, &$out, $by) {
+            foreach ($by[$parent] ?? [] as $c) {
+                $c->depth = $depth;
+                $out[$c->category_key] = $c;
+                if ($depth < 8) {
+                    $walk($c->category_key, $depth + 1);
+                }
+            }
+        };
+        $walk('', 0);
+        foreach ($rows as $c) {
+            if (! isset($out[$c->category_key])) {
+                $c->depth = 0;
+                $out[$c->category_key] = $c;
+            }
+        }
+        return array_values($out);
     }
     public function store(Request $request)
     {

@@ -36,18 +36,67 @@ class ArticleController extends Controller
         $q = trim((string) $request->query('q', ''));
         $cat = (string) $request->query('kat', '');
         $sak = $request->boolean('sak');
+        $st = (string) $request->query('st', '');
+        $ord = (string) $request->query('ord', 'date');
+        $dir = $request->query('dir') === 'asc' ? 'asc' : 'desc';
+        $page = max(1, (int) $request->query('lp', 1));
+        $grouped = $q === '' && $cat === '' && $st === '' && ! $sak && $request->query('v') !== 'list';
         $db = DB::connection('duckdb');
-        $rows = $db->table('articles as a')->leftJoin('categories as c', 'c.category_key', '=', 'a.category_key')->select('a.article_key', 'a.title', 'a.published', 'a.on_homepage', 'a.homepage_position', 'c.title as cat', DB::raw('length(a.intro_html) as len'));
+        $v = ['q' => $q, 'cat' => $cat, 'sak' => $sak, 'st' => $st, 'ord' => $ord, 'dir' => $dir, 'page' => $page, 'grouped' => $grouped, 'cats' => $this->cats()];
+        $ex = DB::raw('substr(a.intro_html, 1, 300) as ex');
+        if ($grouped) {
+            $all = $db->table('articles as a')->select('a.article_key', 'a.title', 'a.published', 'a.on_homepage', 'a.homepage_position', 'a.sort_at', 'a.category_key', 'a.source_kind', $ex)->orderByDesc('a.sort_at')->limit(3000)->get();
+            $tree = $this->catTree();
+            $groups = [];
+            foreach ($all as $a) {
+                $k = isset($tree[(string) $a->category_key]) ? (string) $a->category_key : (in_array($a->source_kind, ['k2', 'admin'], true) ? '' : '~core');
+                $groups[$k][] = $a;
+            }
+            return view('admin.articles', $v + ['groups' => $groups, 'tree' => $tree, 'total' => count($all), 'rows' => []]);
+        }
+        $base = $db->table('articles as a')->leftJoin('categories as c', 'c.category_key', '=', 'a.category_key');
         if ($q !== '') {
-            $rows->whereRaw('a.title ilike ?', ['%'.$q.'%']);
+            $base->whereRaw('a.title ilike ?', ['%'.$q.'%']);
         }
         if ($cat !== '') {
-            $rows->where('a.category_key', $cat);
+            $base->where('a.category_key', $cat);
+        }
+        if ($st === 'p' || $st === 'd') {
+            $base->where('a.published', $st === 'p');
         }
         if ($sak) {
-            $rows->where('a.on_homepage', true)->orderBy('a.homepage_position');
+            $base->where('a.on_homepage', true);
         }
-        return view('admin.articles', ['rows' => $rows->orderByDesc('a.sort_at')->limit(300)->get(), 'cats' => $this->cats(), 'q' => $q, 'cat' => $cat, 'sak' => $sak]);
+        $cols = ['title' => 'a.title', 'cat' => 'c.title', 'date' => 'a.sort_at', 'st' => 'a.published'];
+        $total = (clone $base)->count();
+        $rows = $base->select('a.article_key', 'a.title', 'a.published', 'a.on_homepage', 'a.homepage_position', 'a.sort_at', 'c.title as cat', $ex)->orderBy($cols[$ord] ?? 'a.sort_at', $dir)->orderByDesc('a.sort_at')->offset(($page - 1) * 50)->limit(50)->get();
+        return view('admin.articles', $v + ['rows' => $rows, 'total' => $total, 'groups' => [], 'tree' => []]);
+    }
+    private function catTree(): array
+    {
+        $rows = DB::connection('duckdb')->table('categories')->orderBy('sort_order')->orderBy('title')->get(['category_key', 'parent_key', 'title'])->all();
+        $by = [];
+        foreach ($rows as $c) {
+            $by[(string) $c->parent_key][] = $c;
+        }
+        $out = [];
+        $walk = function ($parent, $path) use (&$walk, &$out, $by) {
+            foreach ($by[$parent] ?? [] as $c) {
+                $c->path = $path === '' ? trim($c->title) : $path.' › '.trim($c->title);
+                $out[$c->category_key] = $c;
+                if (strlen($path) < 300) {
+                    $walk($c->category_key, $c->path);
+                }
+            }
+        };
+        $walk('', '');
+        foreach ($rows as $c) {
+            if (! isset($out[$c->category_key])) {
+                $c->path = trim($c->title);
+                $out[$c->category_key] = $c;
+            }
+        }
+        return $out;
     }
     public function create()
     {
@@ -98,6 +147,19 @@ class ArticleController extends Controller
         $db->table('articles')->where('article_key', $key)->update($set);
         $this->log('Labots raksts', $key.': '.trim($v['title']));
         return redirect()->route('admin.articles.edit', $key)->with('status', 'Raksts saglabāts.');
+    }
+    public function flip(Request $request, string $key)
+    {
+        if ($r = $this->guard()) {
+            return $r;
+        }
+        $col = $request->input('what') === 'home' ? 'on_homepage' : 'published';
+        $db = DB::connection('duckdb');
+        $a = $db->table('articles')->where('article_key', $key)->first();
+        abort_unless($a, 404);
+        $db->table('articles')->where('article_key', $key)->update([$col => ! $a->{$col}]);
+        $this->log('Mainīts raksta statuss', $key.': '.$col);
+        return back();
     }
     public function lift(string $key)
     {
