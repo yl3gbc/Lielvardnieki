@@ -2,7 +2,7 @@
 # Pirmā palaišana skat. README.md.
 services:
   php:
-    image: yl3gbc/php-duckdb:php8.5.14-duckdb2.1-dev99489
+    image: yl3gbc/php-duckdb:php8.5.14-duckdb2.1-dev99489-gd
     user: "${UID:-1000}:${GID:-1000}"
     working_dir: /site
     volumes:
