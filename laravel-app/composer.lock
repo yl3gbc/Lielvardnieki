@@ -817,12 +817,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "f8efd0e4f30debb9c67fff43e721b14f2dc25297"
+                "reference": "69dc6662a952afe802faaf64798b6c3da5697fda"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/f8efd0e4f30debb9c67fff43e721b14f2dc25297",
-                "reference": "f8efd0e4f30debb9c67fff43e721b14f2dc25297",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/69dc6662a952afe802faaf64798b6c3da5697fda",
+                "reference": "69dc6662a952afe802faaf64798b6c3da5697fda",
                 "shasum": ""
             },
             "require": {
@@ -937,8 +937,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-26T17:49:07+00:00",
-            "published-time": "2026-12-26T17:49:13+00:00"
+            "time": "2026-12-26T19:51:20+00:00",
+            "published-time": "2026-12-26T19:51:25+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -2638,12 +2638,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/utils.git",
-                "reference": "a3f9e75b5f669d6fa509343d14b450a66212c7a6"
+                "reference": "08d394957db169a7295fcd455f63af200721610d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/utils/zipball/a3f9e75b5f669d6fa509343d14b450a66212c7a6",
-                "reference": "a3f9e75b5f669d6fa509343d14b450a66212c7a6",
+                "url": "https://api.github.com/repos/nette/utils/zipball/08d394957db169a7295fcd455f63af200721610d",
+                "reference": "08d394957db169a7295fcd455f63af200721610d",
                 "shasum": ""
             },
             "require": {
@@ -2715,8 +2715,8 @@
                 "issues": "https://github.com/nette/utils/issues",
                 "source": "https://github.com/nette/utils/tree/master"
             },
-            "time": "2026-11-06T01:55:26+00:00",
-            "published-time": "2026-11-06T01:55:35+00:00"
+            "time": "2026-12-26T19:58:23+00:00",
+            "published-time": "2026-12-26T19:58:40+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -3794,12 +3794,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/css-selector.git",
-                "reference": "12b51c1d9fdd0aeba6cb6c722be10654ff6dfcc3"
+                "reference": "0d6591338e2a0cc9d6cc43ea9a27b446e12f6dc9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/css-selector/zipball/12b51c1d9fdd0aeba6cb6c722be10654ff6dfcc3",
-                "reference": "12b51c1d9fdd0aeba6cb6c722be10654ff6dfcc3",
+                "url": "https://api.github.com/repos/symfony/css-selector/zipball/0d6591338e2a0cc9d6cc43ea9a27b446e12f6dc9",
+                "reference": "0d6591338e2a0cc9d6cc43ea9a27b446e12f6dc9",
                 "shasum": ""
             },
             "require": {
@@ -3856,8 +3856,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-26T14:50:11+00:00",
-            "published-time": "2026-12-26T14:52:30+00:00"
+            "time": "2026-12-26T18:43:15+00:00",
+            "published-time": "2026-12-26T19:11:54+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -4336,12 +4336,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-foundation.git",
-                "reference": "7394797b12ea1810e2c3f056d9115d5a63a1f56a"
+                "reference": "87c39c2446d9973ffc5d290fd2b3532f4dda8c7d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/7394797b12ea1810e2c3f056d9115d5a63a1f56a",
-                "reference": "7394797b12ea1810e2c3f056d9115d5a63a1f56a",
+                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/87c39c2446d9973ffc5d290fd2b3532f4dda8c7d",
+                "reference": "87c39c2446d9973ffc5d290fd2b3532f4dda8c7d",
                 "shasum": ""
             },
             "require": {
@@ -4411,8 +4411,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-26T18:02:27+00:00",
-            "published-time": "2026-12-26T18:05:58+00:00"
+            "time": "2026-12-26T19:28:43+00:00",
+            "published-time": "2026-12-26T19:29:12+00:00"
         },
         {
             "name": "symfony/http-kernel",
@@ -5827,12 +5827,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/routing.git",
-                "reference": "a8ebee9770977974babdf1aac0b1cc4aa3baa2b8"
+                "reference": "5382205a120d820a0e8196969e6582a69fc78c1b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/routing/zipball/a8ebee9770977974babdf1aac0b1cc4aa3baa2b8",
-                "reference": "a8ebee9770977974babdf1aac0b1cc4aa3baa2b8",
+                "url": "https://api.github.com/repos/symfony/routing/zipball/5382205a120d820a0e8196969e6582a69fc78c1b",
+                "reference": "5382205a120d820a0e8196969e6582a69fc78c1b",
                 "shasum": ""
             },
             "require": {
@@ -5910,8 +5910,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-24T17:02:23+00:00",
-            "published-time": "2026-12-24T17:06:42+00:00"
+            "time": "2026-12-26T19:27:37+00:00",
+            "published-time": "2026-12-26T19:28:05+00:00"
         },
         {
             "name": "symfony/service-contracts",
