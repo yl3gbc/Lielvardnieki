@@ -4,7 +4,7 @@
 <h2>Sistēmas konfigurācija</h2>
 <div class="box">
 <div><strong>PHP:</strong> {{ $php }} ({{ $sapi }}) · <strong>Laravel:</strong> {{ $laravel }} · <strong>Vide:</strong> {{ $env }}</div>
-<div><strong>Sistēma:</strong> {{ $os }} · <strong>Docker attēls:</strong> yl3gbc/php-duckdb:php8.5.14-duckdb2.1-dev99489-gd · <strong>Laika zona:</strong> {{ $tz }}</div>
+<div><strong>Sistēma:</strong> {{ $os }} · <strong>Docker attēls:</strong> yl3gbc/php-duckdb:php8.7-dev-duckdb2.1-dev100144 · <strong>Laika zona:</strong> {{ $tz }}</div>
 <div><strong>Disks:</strong> brīvs {{ number_format($free / 1073741824, 1) }} GB no {{ number_format($total / 1073741824, 1) }} GB</div>
 </div>
 <div class="box"><strong>Augšupielādes un PHP limiti</strong>

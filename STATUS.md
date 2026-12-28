@@ -156,3 +156,5 @@ Idejas:
 - Imidzs: yl3gbc/php-duckdb:php8.7-dev-duckdb2.1-dev100144 (PHP 8.7-dev, DuckDB 2.1.0-dev100144).
 - PHP serveris tiek palaists tiesi (php -S ar Laravel server.php), jo caur artisan serve jaunais PHP atbild ar 500.
 - Datu rezerve pirms mainas: ~/rezerves/duckdb-20261228-2139.tar
+- Liturgiskais kalendars atjauninats uz 04f2e75ac1, ieimportets 2026 un 2027.
+- PHP limiti compose.yaml: upload 100M, post 110M, atmina 256M.
