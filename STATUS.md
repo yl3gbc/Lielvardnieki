@@ -151,3 +151,8 @@ Idejas:
 - Liturģiskais kalendārs: oficiālais kods f05dccaaf4 -> b37c9a9c, pārkompilēts, ielasīts 2026. (553) un 2027. (559) gads.
 - Atlicis: kalendāra automātiskais imports, Facebook tiešraide.
 - Foto galerijas admin daļa (augšupielāde, sīktēli), super admin sistēmas lapas un pēdējās darbības. Atlicis: publiskā galerija.
+
+## 2026-12-29
+- Imidzs: yl3gbc/php-duckdb:php8.7-dev-duckdb2.1-dev100144 (PHP 8.7-dev, DuckDB 2.1.0-dev100144).
+- PHP serveris tiek palaists tiesi (php -S ar Laravel server.php), jo caur artisan serve jaunais PHP atbild ar 500.
+- Datu rezerve pirms mainas: ~/rezerves/duckdb-20261228-2139.tar
