@@ -63,16 +63,16 @@
         },
         {
             "name": "aws/aws-sdk-php",
-            "version": "3.415.6",
+            "version": "3.416.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/aws/aws-sdk-php.git",
-                "reference": "ab74d191e79ed3cd940025e3d79f16786dfd03be"
+                "reference": "b5508fd8bc78b0536051f09838b49eb376869bbe"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/ab74d191e79ed3cd940025e3d79f16786dfd03be",
-                "reference": "ab74d191e79ed3cd940025e3d79f16786dfd03be",
+                "url": "https://api.github.com/repos/aws/aws-sdk-php/zipball/b5508fd8bc78b0536051f09838b49eb376869bbe",
+                "reference": "b5508fd8bc78b0536051f09838b49eb376869bbe",
                 "shasum": ""
             },
             "require": {
@@ -154,10 +154,10 @@
             "support": {
                 "forum": "https://github.com/aws/aws-sdk-php/discussions",
                 "issues": "https://github.com/aws/aws-sdk-php/issues",
-                "source": "https://github.com/aws/aws-sdk-php/tree/3.415.6"
+                "source": "https://github.com/aws/aws-sdk-php/tree/3.416.0"
             },
-            "time": "2026-12-23T19:03:15+00:00",
-            "published-time": "2026-12-23T19:10:53+00:00"
+            "time": "2026-12-28T19:07:49+00:00",
+            "published-time": "2026-12-28T19:14:50+00:00"
         },
         {
             "name": "brick/math",
@@ -3534,12 +3534,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/ramsey/uuid.git",
-                "reference": "cfd1768f056b9dc42dc5f4756de4d9feef885cea"
+                "reference": "4a2758907b83ea7f801b231db95e8745ca2808df"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/ramsey/uuid/zipball/cfd1768f056b9dc42dc5f4756de4d9feef885cea",
-                "reference": "cfd1768f056b9dc42dc5f4756de4d9feef885cea",
+                "url": "https://api.github.com/repos/ramsey/uuid/zipball/4a2758907b83ea7f801b231db95e8745ca2808df",
+                "reference": "4a2758907b83ea7f801b231db95e8745ca2808df",
                 "shasum": ""
             },
             "require": {
@@ -3604,8 +3604,8 @@
                 "issues": "https://github.com/ramsey/uuid/issues",
                 "source": "https://github.com/ramsey/uuid/tree/4.x"
             },
-            "time": "2026-12-21T21:16:05+00:00",
-            "published-time": "2026-12-21T21:16:10+00:00"
+            "time": "2026-12-28T21:16:12+00:00",
+            "published-time": "2026-12-28T21:16:17+00:00"
         },
         {
             "name": "symfony/clock",
@@ -3692,12 +3692,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/console.git",
-                "reference": "f51092a9d0618a4201f4d9b4792f006dd4fc85a9"
+                "reference": "227b4c5c2086b4e2eb03f66efe8f9ba6c60f471c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/console/zipball/f51092a9d0618a4201f4d9b4792f006dd4fc85a9",
-                "reference": "f51092a9d0618a4201f4d9b4792f006dd4fc85a9",
+                "url": "https://api.github.com/repos/symfony/console/zipball/227b4c5c2086b4e2eb03f66efe8f9ba6c60f471c",
+                "reference": "227b4c5c2086b4e2eb03f66efe8f9ba6c60f471c",
                 "shasum": ""
             },
             "require": {
@@ -3785,8 +3785,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-28T17:41:14+00:00",
-            "published-time": "2026-12-28T17:51:45+00:00"
+            "time": "2026-12-28T20:55:24+00:00",
+            "published-time": "2026-12-28T20:55:56+00:00"
         },
         {
             "name": "symfony/css-selector",
@@ -3794,12 +3794,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/css-selector.git",
-                "reference": "ff674fc8f66dd6996a2c0e827631716e96a1a274"
+                "reference": "0cae62a45bdefdd4941493d723b7782d1fe9de1a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/css-selector/zipball/ff674fc8f66dd6996a2c0e827631716e96a1a274",
-                "reference": "ff674fc8f66dd6996a2c0e827631716e96a1a274",
+                "url": "https://api.github.com/repos/symfony/css-selector/zipball/0cae62a45bdefdd4941493d723b7782d1fe9de1a",
+                "reference": "0cae62a45bdefdd4941493d723b7782d1fe9de1a",
                 "shasum": ""
             },
             "require": {
@@ -3856,8 +3856,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-28T11:19:29+00:00",
-            "published-time": "2026-12-28T11:20:22+00:00"
+            "time": "2026-12-28T21:12:05+00:00",
+            "published-time": "2026-12-28T21:12:37+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -3938,12 +3938,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/error-handler.git",
-                "reference": "6543020ec8c0d0ca6fb7a1762ad57bda337778a8"
+                "reference": "78cbcc0311cc00cbae3c78c0cb2c508457e4fb85"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/error-handler/zipball/6543020ec8c0d0ca6fb7a1762ad57bda337778a8",
-                "reference": "6543020ec8c0d0ca6fb7a1762ad57bda337778a8",
+                "url": "https://api.github.com/repos/symfony/error-handler/zipball/78cbcc0311cc00cbae3c78c0cb2c508457e4fb85",
+                "reference": "78cbcc0311cc00cbae3c78c0cb2c508457e4fb85",
                 "shasum": ""
             },
             "require": {
@@ -4012,8 +4012,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-27T21:40:43+00:00",
-            "published-time": "2026-12-27T21:41:15+00:00"
+            "time": "2026-12-28T20:21:39+00:00",
+            "published-time": "2026-12-28T20:29:33+00:00"
         },
         {
             "name": "symfony/event-dispatcher",
@@ -4266,12 +4266,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/finder.git",
-                "reference": "dbe36f622690e8c873cdd8916d49aebdc6aefa50"
+                "reference": "08eaad5a8058e734bc976dbfd938622c04d51ec7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/finder/zipball/dbe36f622690e8c873cdd8916d49aebdc6aefa50",
-                "reference": "dbe36f622690e8c873cdd8916d49aebdc6aefa50",
+                "url": "https://api.github.com/repos/symfony/finder/zipball/08eaad5a8058e734bc976dbfd938622c04d51ec7",
+                "reference": "08eaad5a8058e734bc976dbfd938622c04d51ec7",
                 "shasum": ""
             },
             "require": {
@@ -4327,8 +4327,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-28T18:02:12+00:00",
-            "published-time": "2026-12-28T18:20:19+00:00"
+            "time": "2026-12-28T20:52:46+00:00",
+            "published-time": "2026-12-28T20:53:17+00:00"
         },
         {
             "name": "symfony/http-foundation",
@@ -4336,12 +4336,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-foundation.git",
-                "reference": "7c107fff98cbc8c04dfcde467eabef4d4c1c9bbd"
+                "reference": "ed7def3d2acc921d89471f4c3ed053a116b28d56"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/7c107fff98cbc8c04dfcde467eabef4d4c1c9bbd",
-                "reference": "7c107fff98cbc8c04dfcde467eabef4d4c1c9bbd",
+                "url": "https://api.github.com/repos/symfony/http-foundation/zipball/ed7def3d2acc921d89471f4c3ed053a116b28d56",
+                "reference": "ed7def3d2acc921d89471f4c3ed053a116b28d56",
                 "shasum": ""
             },
             "require": {
@@ -4411,8 +4411,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-28T18:17:50+00:00",
-            "published-time": "2026-12-28T18:18:22+00:00"
+            "time": "2026-12-28T20:59:31+00:00",
+            "published-time": "2026-12-28T21:00:03+00:00"
         },
         {
             "name": "symfony/http-kernel",
@@ -4420,12 +4420,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/http-kernel.git",
-                "reference": "1f4b2368df99f8a7ac0c970572d9e12f3fa3502b"
+                "reference": "027e4fd54e2c3515411b4ca32255c2b183564698"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/http-kernel/zipball/1f4b2368df99f8a7ac0c970572d9e12f3fa3502b",
-                "reference": "1f4b2368df99f8a7ac0c970572d9e12f3fa3502b",
+                "url": "https://api.github.com/repos/symfony/http-kernel/zipball/027e4fd54e2c3515411b4ca32255c2b183564698",
+                "reference": "027e4fd54e2c3515411b4ca32255c2b183564698",
                 "shasum": ""
             },
             "require": {
@@ -4536,8 +4536,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-28T10:28:22+00:00",
-            "published-time": "2026-12-28T10:39:05+00:00"
+            "time": "2026-12-28T20:21:39+00:00",
+            "published-time": "2026-12-28T20:28:54+00:00"
         },
         {
             "name": "symfony/mailer",
@@ -4545,12 +4545,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/mailer.git",
-                "reference": "70a218a5e9eb15c9163ca99ba7eab07b00719892"
+                "reference": "126c88ae105f9b6c818d2e0c8950c2a567873380"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/mailer/zipball/70a218a5e9eb15c9163ca99ba7eab07b00719892",
-                "reference": "70a218a5e9eb15c9163ca99ba7eab07b00719892",
+                "url": "https://api.github.com/repos/symfony/mailer/zipball/126c88ae105f9b6c818d2e0c8950c2a567873380",
+                "reference": "126c88ae105f9b6c818d2e0c8950c2a567873380",
                 "shasum": ""
             },
             "require": {
@@ -4629,8 +4629,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-28T11:46:34+00:00",
-            "published-time": "2026-12-28T12:07:46+00:00"
+            "time": "2026-12-28T20:21:39+00:00",
+            "published-time": "2026-12-28T20:29:26+00:00"
         },
         {
             "name": "symfony/mime",
@@ -4638,12 +4638,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/mime.git",
-                "reference": "c4c50b37032d16d3950b68f7384de16ae5daf9bc"
+                "reference": "0be2767277c82b30b8e942f799ca29a3f9ee1d09"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/mime/zipball/c4c50b37032d16d3950b68f7384de16ae5daf9bc",
-                "reference": "c4c50b37032d16d3950b68f7384de16ae5daf9bc",
+                "url": "https://api.github.com/repos/symfony/mime/zipball/0be2767277c82b30b8e942f799ca29a3f9ee1d09",
+                "reference": "0be2767277c82b30b8e942f799ca29a3f9ee1d09",
                 "shasum": ""
             },
             "require": {
@@ -4724,8 +4724,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-28T17:30:01+00:00",
-            "published-time": "2026-12-28T17:40:26+00:00"
+            "time": "2026-12-28T20:58:51+00:00",
+            "published-time": "2026-12-28T20:59:21+00:00"
         },
         {
             "name": "symfony/polyfill-ctype",
@@ -5753,12 +5753,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/process.git",
-                "reference": "4f7ccc91eb572860e6c99ad972320d63b1ce7d1a"
+                "reference": "e93675af2d9e92fdc04d5170fbcf74674d03996c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/process/zipball/4f7ccc91eb572860e6c99ad972320d63b1ce7d1a",
-                "reference": "4f7ccc91eb572860e6c99ad972320d63b1ce7d1a",
+                "url": "https://api.github.com/repos/symfony/process/zipball/e93675af2d9e92fdc04d5170fbcf74674d03996c",
+                "reference": "e93675af2d9e92fdc04d5170fbcf74674d03996c",
                 "shasum": ""
             },
             "require": {
@@ -5818,8 +5818,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-27T23:14:27+00:00",
-            "published-time": "2026-12-27T23:15:12+00:00"
+            "time": "2026-12-28T20:21:39+00:00",
+            "published-time": "2026-12-28T20:29:52+00:00"
         },
         {
             "name": "symfony/routing",
@@ -5827,12 +5827,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/routing.git",
-                "reference": "39f4f9d6c0cb65b9381a00e26a941a6e8c7065c3"
+                "reference": "3601683a1d94474d1ad752f952c56c4d5655e6ff"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/routing/zipball/39f4f9d6c0cb65b9381a00e26a941a6e8c7065c3",
-                "reference": "39f4f9d6c0cb65b9381a00e26a941a6e8c7065c3",
+                "url": "https://api.github.com/repos/symfony/routing/zipball/3601683a1d94474d1ad752f952c56c4d5655e6ff",
+                "reference": "3601683a1d94474d1ad752f952c56c4d5655e6ff",
                 "shasum": ""
             },
             "require": {
@@ -5910,8 +5910,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-28T16:09:03+00:00",
-            "published-time": "2026-12-28T16:19:44+00:00"
+            "time": "2026-12-28T20:54:06+00:00",
+            "published-time": "2026-12-28T20:54:36+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -6008,12 +6008,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/string.git",
-                "reference": "d41c5ace03d0e7a833edd4c1939251c917d0cea2"
+                "reference": "d00030bd141727d521c3102aa693c1929f509877"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/string/zipball/d41c5ace03d0e7a833edd4c1939251c917d0cea2",
-                "reference": "d41c5ace03d0e7a833edd4c1939251c917d0cea2",
+                "url": "https://api.github.com/repos/symfony/string/zipball/d00030bd141727d521c3102aa693c1929f509877",
+                "reference": "d00030bd141727d521c3102aa693c1929f509877",
                 "shasum": ""
             },
             "require": {
@@ -6091,8 +6091,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-28T11:19:30+00:00",
-            "published-time": "2026-12-28T11:20:26+00:00"
+            "time": "2026-12-28T20:21:39+00:00",
+            "published-time": "2026-12-28T20:28:48+00:00"
         },
         {
             "name": "symfony/translation",
@@ -6100,12 +6100,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/translation.git",
-                "reference": "c831f824dc6fa0cbcd49a23ccb2ec7995382c42a"
+                "reference": "d32b75e326c22b68950e4351a3af455189ab5614"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/translation/zipball/c831f824dc6fa0cbcd49a23ccb2ec7995382c42a",
-                "reference": "c831f824dc6fa0cbcd49a23ccb2ec7995382c42a",
+                "url": "https://api.github.com/repos/symfony/translation/zipball/d32b75e326c22b68950e4351a3af455189ab5614",
+                "reference": "d32b75e326c22b68950e4351a3af455189ab5614",
                 "shasum": ""
             },
             "require": {
@@ -6192,8 +6192,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-28T17:35:03+00:00",
-            "published-time": "2026-12-28T17:46:16+00:00"
+            "time": "2026-12-28T20:54:46+00:00",
+            "published-time": "2026-12-28T20:55:16+00:00"
         },
         {
             "name": "symfony/translation-contracts",
@@ -6371,12 +6371,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/var-dumper.git",
-                "reference": "b4b7d5cd812058923d94c840e72bff1a0509f702"
+                "reference": "c0358aa540d1eb3c7ce361b3610051f6beb721c9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/var-dumper/zipball/b4b7d5cd812058923d94c840e72bff1a0509f702",
-                "reference": "b4b7d5cd812058923d94c840e72bff1a0509f702",
+                "url": "https://api.github.com/repos/symfony/var-dumper/zipball/c0358aa540d1eb3c7ce361b3610051f6beb721c9",
+                "reference": "c0358aa540d1eb3c7ce361b3610051f6beb721c9",
                 "shasum": ""
             },
             "require": {
@@ -6452,8 +6452,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-27T22:46:45+00:00",
-            "published-time": "2026-12-27T22:47:17+00:00"
+            "time": "2026-12-28T20:11:19+00:00",
+            "published-time": "2026-12-28T20:15:40+00:00"
         },
         {
             "name": "thomas-0816/laravel-duckdb",
