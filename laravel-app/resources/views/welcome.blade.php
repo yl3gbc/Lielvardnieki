@@ -23,6 +23,7 @@ body{background:#fff7ec;color:#4a2422;font-family:Georgia,serif}
 @include('banner')
 @includeIf('menu')
 <div class="layout"><aside class="sidebar">@includeIf('sidebar')</aside><main class="content{{ !empty($galleryPage) ? " gallery-content" : "" }}">@if(!empty($galleryPage))@include("gallery.public")@endif
+@if(!empty($livePage))@include('tiesraide')@endif
 @if(!empty($pageArticle))<article class="raksts">{!! $pageArticle->intro_html !!}</article>@endif</main></div>
 </body>
 </html>

@@ -11,6 +11,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+require __DIR__.'/public-live.php';
 require __DIR__.'/admin-menu.php';
 require __DIR__.'/admin-calendar.php';
 require __DIR__.'/admin-files.php';
