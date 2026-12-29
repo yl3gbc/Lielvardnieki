@@ -23,3 +23,4 @@ require __DIR__.'/admin-media.php';
 
 require __DIR__.'/admin-pdf.php';
 require __DIR__.'/admin-system.php';
+Route::redirect('/tiesraide', '/');
