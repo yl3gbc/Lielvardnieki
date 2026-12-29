@@ -158,3 +158,4 @@ Idejas:
 - Datu rezerve pirms mainas: ~/rezerves/duckdb-20261228-2139.tar
 - Liturgiskais kalendars atjauninats uz 04f2e75ac1, ieimportets 2026 un 2027.
 - PHP limiti compose.yaml: upload 100M, post 110M, atmina 256M.
+- Imidzs: php8.7-dev-duckdb2.1-dev100274 (ar composer un git). Rezerve: ~/rezerves/duckdb-20261229-pirms-100274.tar
